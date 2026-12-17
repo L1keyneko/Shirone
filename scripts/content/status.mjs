@@ -162,7 +162,12 @@ function scanDirectory(directory) {
 		}
 
 		for (const entry of entries) {
-			if (entry.name === ".git" || entry.name === "node_modules") continue;
+			if (
+				entry.name === ".git" ||
+				entry.name === ".obsidian" ||
+				entry.name === "node_modules"
+			)
+				continue;
 			const absolute = join(current, entry.name);
 			const relativePath = prefix ? `${prefix}/${entry.name}` : entry.name;
 			if (entry.isDirectory()) {
